@@ -22,7 +22,7 @@ The starting point is the sample strategy `hyperliquid_xyz-jpy_vs_mt5_usdjpy`
 from the open-source engine [atjte](https://github.com/atj-khactu/atjte): the
 Hyperliquid perp `xyz:JPY` against USDJPY at an MT5 broker. I ported its rules
 (grid around a centre of -0.05, step 0.04, two levels per side, take profit
-0.05, about $1,037 per level, entries may take liquidity, exits are maker only)
+0.05, entries may take liquidity, exits are maker only)
 into a streaming ledger that also models fees, funding, the MT5 lot step and
 the risk switches.
 
@@ -30,7 +30,8 @@ the risk switches.
 
 On Hyperliquid trade candles against a Yahoo mid price, the grid made money
 **only** with the reduced HIP-3 growth-mode fees (about 0.9 bp taker and 0.3 bp
-maker): +$0.57, +$0.93 and +$1.02 per day on 1, 5 and 15 minute bars. Break-even
+maker): +0.055%, +0.090% and +0.098% a day on the capital of one grid level, on
+1, 5 and 15 minute bars. Break-even
 sits near 2.7 bps of taker plus maker fees, so the standard schedule loses at
 every resolution.
 
@@ -51,8 +52,8 @@ HIP-3 exchanges (xyz and io).
 
 **Pass criteria, written down before the first live day:** after 20 FX trading
 days, net PnL above zero in the conservative ledger, the realised basis no more
-than 0.005 worse than the level on average, and the $100 daily loss switch
-never hit.
+than 0.005 worse than the level on average, and the daily loss switch never
+hit.
 
 Current numbers are on the [ledgers page](/ledgers). The verdict comes at the
 end of December 2026; until then the table is a progress report, not a result.

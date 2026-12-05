@@ -3,7 +3,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import LedgerTable from '../components/LedgerTable.astro';
 import data from '../data/ledgers.json';
 
-const total = data.ledgers.reduce((s, l) => s + l.pnl, 0);
+const avgReturn =
+  (data.ledgers.reduce((s, l) => s + l.pnl, 0) / data.ledgers.length / data.capitalPerLedger) * 100;
+const positive = data.ledgers.filter((l) => l.pnl > 0).length;
 const maxDays = Math.max(...data.ledgers.map((l) => l.days));
 ---
 <BaseLayout
@@ -15,8 +17,8 @@ const maxDays = Math.max(...data.ledgers.map((l) => l.days));
     <p class="eyebrow">Forward test</p>
     <h1>Shadow ledgers</h1>
     <p class="lede">
-      A backtest on coarse data said this basis grid makes about a dollar a day per
-      $1,000 level, but only at reduced fees. These ledgers replay one-second live
+      A backtest on coarse data said this basis grid makes about 0.1% a day on the
+      capital of one grid level, but only at reduced fees. These ledgers replay one-second live
       data through the same code to find out whether that survives real prices.
     </p>
   </header>
@@ -25,7 +27,8 @@ const maxDays = Math.max(...data.ledgers.map((l) => l.days));
     <dl class="kpis">
       <div><dt class="label">Ledgers</dt><dd>{data.ledgers.length}</dd></div>
       <div><dt class="label">Longest run</dt><dd>{maxDays.toFixed(1)} days</dd></div>
-      <div><dt class="label">Net PnL, all ledgers</dt><dd>${total.toFixed(2)}</dd></div>
+      <div><dt class="label">Average return</dt><dd>{avgReturn >= 0 ? '+' : ''}{avgReturn.toFixed(2)}%</dd></div>
+      <div><dt class="label">In profit</dt><dd>{positive} of {data.ledgers.length}</dd></div>
       <div><dt class="label">Verdict</dt><dd>after 20 FX trading days</dd></div>
     </dl>
 
@@ -37,8 +40,8 @@ const maxDays = Math.max(...data.ledgers.map((l) => l.days));
       <h2>How to read this</h2>
       <p>
         Each ledger trades a grid on the basis between two prices for the same
-        asset and hedges every fill. PnL is net of trading fees and funding, on
-        paper, with $1,000 per grid level. The pairs of two perps on the same stock
+        asset and hedges every fill. Returns are on paper, on the capital of one
+        grid level, after trading fees and funding. The pairs of two perps on the same stock
         (xyz and io are two HIP-3 exchanges on Hyperliquid) use the Hyperliquid
         prices as reference; the JPY and Brent ledgers use the oracle price, because
         no MT5 feed is connected.
@@ -48,7 +51,7 @@ const maxDays = Math.max(...data.ledgers.map((l) => l.days));
       <ol>
         <li>net PnL above zero in the conservative ledger;</li>
         <li>the realised basis on average no more than 0.005 worse than the level;</li>
-        <li>the $100 daily loss switch never hit.</li>
+        <li>the daily loss switch never hit.</li>
       </ol>
       <h2>Why this is not a result yet</h2>
       <ul>
