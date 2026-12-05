@@ -7,8 +7,9 @@ import remarkGfm from 'remark-gfm';
 import rehypeKatex from 'rehype-katex';
 import { remarkReadingTime } from './src/lib/reading-time.mjs';
 
-// Update this to your production domain once connected on Vercel.
-export const SITE = 'https://fractalnorth.com';
+// fractalnorth.com is not ours (parked at a registrar); use the Vercel domain
+// until a custom domain is connected.
+export const SITE = 'https://fractal-north.vercel.app';
 
 // https://astro.build/config
 export default defineConfig({

@@ -1,116 +1,155 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Star from '../components/Star.astro';
-import ArticleCard from '../components/ArticleCard.astro';
-import ProjectCard from '../components/ProjectCard.astro';
+import ResearchRow from '../components/ResearchRow.astro';
+import ProjectRow from '../components/ProjectRow.astro';
+import LedgerTable from '../components/LedgerTable.astro';
 import { getResearch, getProjects } from '../lib/content';
 
-const research = (await getResearch()).slice(0, 3);
-const projects = (await getProjects()).filter((p) => p.data.featured).slice(0, 2);
+const research = await getResearch();
+const latest = research.slice(0, 3);
+const projects = (await getProjects()).filter((p) => p.data.featured).slice(0, 3);
 ---
 <BaseLayout
   title="Fractal North"
-  description="Quantitative research: articles, projects, and notes on markets, models, and method."
+  description="Independent quantitative research: working papers, live paper ledgers and the tools behind them."
   ogRoute="site"
 >
-  <section class="hero">
-    <div class="container hero-inner">
-      <Star size={92} class="hero-star" />
-      <p class="eyebrow hero-eyebrow">Quantitative Research</p>
-      <h1 class="hero-word">Fractal North</h1>
+  <section class="hero container ruled">
+    <div class="hero-text">
+      <p class="eyebrow">Quantitative Research</p>
+      <h1 class="hero-title">What survives contact with live data.</h1>
       <p class="hero-desc">
-        A research notebook on markets, models, and method: where backtests go
-        wrong, how microstructure really behaves, and what survives contact with
-        live data.
+        Fractal North tests trading ideas the slow way: rules written down before
+        the data, costs included, and a forward test before any claim. The papers,
+        the live ledgers and the tools are all here, including what did not work.
       </p>
-      <div class="hero-actions">
-        <a href="/research" class="btn btn-primary">Read the research</a>
-        <a href="/projects" class="btn btn-ghost">See projects</a>
-      </div>
+      <p class="hero-links">
+        <a href="/research">Working papers</a>
+        <a href="/ledgers">Live ledgers</a>
+        <a href="/work">Work with me</a>
+      </p>
+    </div>
+    <Star size={150} class="hero-star" />
+  </section>
+
+  <section class="section container">
+    <div class="rule-head">
+      <h2>Working papers</h2>
+      <a href="/research">All papers</a>
+    </div>
+    <ol class="index">
+      {latest.map((entry, i) => <ResearchRow entry={entry} number={research.length - i} />)}
+    </ol>
+  </section>
+
+  <section class="section container">
+    <div class="rule-head">
+      <h2>Live ledgers</h2>
+      <a href="/ledgers">Method and criteria</a>
+    </div>
+    <div class="ledger-wrap">
+      <LedgerTable limit={5} compact />
     </div>
   </section>
 
   <section class="section container">
-    <div class="section-head">
-      <h2>Latest research</h2>
-      <a href="/research" class="section-more">All articles →</a>
+    <div class="rule-head">
+      <h2>Projects</h2>
+      <a href="/projects">All projects</a>
     </div>
-    {research.length > 0 ? (
-      <div class="grid grid-3">
-        {research.map((entry) => <ArticleCard entry={entry} />)}
-      </div>
-    ) : (
-      <p class="muted">No published articles yet.</p>
-    )}
+    <ul class="index">
+      {projects.map((entry) => <ProjectRow entry={entry} />)}
+    </ul>
   </section>
 
   <section class="section container">
-    <div class="section-head">
-      <h2>Featured projects</h2>
-      <a href="/projects" class="section-more">All projects →</a>
-    </div>
-    <div class="grid grid-2">
-      {projects.map((entry) => <ProjectCard entry={entry} />)}
+    <div class="work">
+      <div>
+        <p class="eyebrow">Services</p>
+        <h2 class="work-title">Software, automation and analysis for small companies.</h2>
+      </div>
+      <div>
+        <p class="muted">
+          Fractal North also builds web applications and automations and does
+          quantitative analysis on request, with the same habits as the research.
+        </p>
+        <p class="work-link"><a href="/work">What I do and how to reach me</a></p>
+      </div>
     </div>
   </section>
 </BaseLayout>
 
 <style>
   .hero {
-    position: relative;
-    overflow: hidden;
-    padding-block: clamp(3rem, 2rem + 7vw, 7rem);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 2rem;
+    padding-block: clamp(3rem, 2rem + 5vw, 5.5rem) clamp(2rem, 1.5rem + 3vw, 3.5rem);
   }
-  .hero-inner {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-  .hero-star {
-    filter: drop-shadow(0 14px 40px color-mix(in srgb, var(--cobalt) 45%, transparent));
-    animation: rise 0.8s var(--ease) both;
-  }
-  @keyframes rise {
-    from {
-      opacity: 0;
-      transform: translateY(12px) scale(0.96);
-    }
-  }
-  .hero-eyebrow {
-    margin-top: 1.5rem;
-  }
-  .hero-word {
+  .hero-title {
+    margin-top: 0.75rem;
     font-size: var(--step-4);
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    line-height: 1;
-    margin-top: 0.4rem;
+    max-width: 16ch;
+    line-height: 1.04;
   }
   .hero-desc {
     margin-top: 1.25rem;
-    max-width: 54ch;
+    max-width: 58ch;
     font-size: var(--step-1);
     color: var(--text-muted);
     line-height: 1.55;
   }
-  .hero-actions {
+  .hero-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
-    justify-content: center;
-    margin-top: 2rem;
+    gap: 0.5rem 1.75rem;
+    margin-top: 1.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
-  .section-more {
-    font-size: var(--step--1);
-    font-weight: 600;
-    letter-spacing: 0.02em;
+  .hero-links a {
     text-decoration: none;
-    color: var(--link);
-    white-space: nowrap;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 0.15rem;
   }
-  .section-more:hover {
-    color: var(--link-hover);
+  .hero :global(.hero-star) {
+    opacity: 0.95;
+  }
+  .ledger-wrap {
+    padding-top: 0.25rem;
+  }
+  .work {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    padding: 2rem 0;
+    border-top: 1px solid var(--border-strong);
+    border-bottom: 1px solid var(--border);
+  }
+  .work-title {
+    margin-top: 0.5rem;
+    font-size: var(--step-2);
+  }
+  .work-link {
+    margin-top: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  @media (max-width: 760px) {
+    .hero {
+      grid-template-columns: 1fr;
+    }
+    .hero :global(.hero-star) {
+      display: none;
+    }
+    .work {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

@@ -23,7 +23,17 @@ const pages: Record<string, Card> = {
   },
   projects: {
     title: 'Projects',
-    description: 'Systems I build: order books, simulators, tooling.',
+    description: 'Shadow ledgers, a macro terminal, pre-registered studies.',
+    eyebrow: 'FRACTAL NORTH',
+  },
+  ledgers: {
+    title: 'Shadow ledgers',
+    description: 'Live paper ledgers with pass criteria fixed in advance.',
+    eyebrow: 'FRACTAL NORTH',
+  },
+  work: {
+    title: 'Work with Fractal North',
+    description: 'Software, automation and quantitative analysis.',
     eyebrow: 'FRACTAL NORTH',
   },
   notes: {
@@ -77,10 +87,7 @@ export const { getStaticPaths, GET } = OGImageRoute({
       path: './public/og-star.png',
       size: [96],
     },
-    bgGradient: [
-      [10, 24, 62],
-      [10, 21, 48],
-    ],
+    bgGradient: [[10, 21, 48]],
     border: { color: [31, 79, 224], width: 16, side: 'inline-start' },
     padding: 70,
     font: {

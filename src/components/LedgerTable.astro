@@ -1,0 +1,64 @@
+---
+import data from '../data/ledgers.json';
+
+interface Props {
+  limit?: number;
+  compact?: boolean;
+}
+const { limit, compact = false } = Astro.props;
+const ledgers = limit ? data.ledgers.slice(0, limit) : data.ledgers;
+const usd = (v: number) => `${v < 0 ? '-' : v > 0 ? '+' : ''}$${Math.abs(v).toFixed(2)}`;
+const cls = (v: number) => (v > 0 ? 'pos' : v < 0 ? 'neg' : '');
+const updated = new Date(data.updated).toLocaleString('en-GB', {
+  day: '2-digit',
+  month: 'short',
+  year: 'numeric',
+  hour: '2-digit',
+  minute: '2-digit',
+  timeZone: 'UTC',
+});
+---
+<div class="table-scroll">
+  <table class="data">
+    <thead>
+      <tr>
+        <th>Ledger</th>
+        {!compact && <th>Pair</th>}
+        <th class="num">Days</th>
+        <th class="num">Round trips</th>
+        <th class="num">Net PnL</th>
+        <th class="num">Per day</th>
+        {!compact && <th class="num">Max drawdown</th>}
+      </tr>
+    </thead>
+    <tbody>
+      {ledgers.map((l) => (
+        <tr>
+          <td>{l.name}</td>
+          {!compact && <td class="pair">{l.pair}</td>}
+          <td class="num">{l.days.toFixed(1)}</td>
+          <td class="num">{l.roundTrips}</td>
+          <td class={`num ${cls(l.pnl)}`}>{usd(l.pnl)}</td>
+          <td class={`num ${cls(l.pnlPerDay)}`}>{usd(l.pnlPerDay)}</td>
+          {!compact && <td class={`num ${cls(l.maxDrawdown)}`}>{usd(l.maxDrawdown)}</td>}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p class="note">
+  Paper ledgers, ${data.capitalPerLedger.toLocaleString('en-US')} per grid level, fees included.
+  Snapshot {updated} UTC.
+</p>
+
+<style>
+  .pair {
+    color: var(--text-muted);
+  }
+  .note {
+    margin-top: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-faint);
+  }
+</style>

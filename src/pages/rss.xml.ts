@@ -7,7 +7,7 @@ export async function GET(context: APIContext) {
   return rss({
     title: 'Fractal North · Research',
     description: 'Long-form quantitative research on markets, models, and method.',
-    site: context.site ?? 'https://fractalnorth.com',
+    site: context.site ?? 'https://fractal-north.vercel.app',
     items: research.map((entry) => ({
       title: entry.data.title,
       pubDate: entry.data.date,

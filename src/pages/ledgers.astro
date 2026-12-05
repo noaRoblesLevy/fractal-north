@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LedgerTable from '../components/LedgerTable.astro';
+import data from '../data/ledgers.json';
+
+const total = data.ledgers.reduce((s, l) => s + l.pnl, 0);
+const maxDays = Math.max(...data.ledgers.map((l) => l.days));
+---
+<BaseLayout
+  title="Ledgers"
+  description="Live paper ledgers for basis-grid strategies on Hyperliquid, with pass criteria fixed before the first live day."
+  ogRoute="ledgers"
+>
+  <header class="page-head container">
+    <p class="eyebrow">Forward test</p>
+    <h1>Shadow ledgers</h1>
+    <p class="lede">
+      A backtest on coarse data said this basis grid makes about a dollar a day per
+      $1,000 level, but only at reduced fees. These ledgers replay one-second live
+      data through the same code to find out whether that survives real prices.
+    </p>
+  </header>
+
+  <section class="container section-tight">
+    <dl class="kpis">
+      <div><dt class="label">Ledgers</dt><dd>{data.ledgers.length}</dd></div>
+      <div><dt class="label">Longest run</dt><dd>{maxDays.toFixed(1)} days</dd></div>
+      <div><dt class="label">Net PnL, all ledgers</dt><dd>${total.toFixed(2)}</dd></div>
+      <div><dt class="label">Verdict</dt><dd>after 20 FX trading days</dd></div>
+    </dl>
+
+    <LedgerTable />
+  </section>
+
+  <section class="container section-tight">
+    <div class="prose">
+      <h2>How to read this</h2>
+      <p>
+        Each ledger trades a grid on the basis between two prices for the same
+        asset and hedges every fill. PnL is net of trading fees and funding, on
+        paper, with $1,000 per grid level. The pairs of two perps on the same stock
+        (xyz and io are two HIP-3 exchanges on Hyperliquid) use the Hyperliquid
+        prices as reference; the JPY and Brent ledgers use the oracle price, because
+        no MT5 feed is connected.
+      </p>
+      <h2>Pass criteria</h2>
+      <p>Fixed on 27 November 2026, before the first live day. After 20 FX trading days:</p>
+      <ol>
+        <li>net PnL above zero in the conservative ledger;</li>
+        <li>the realised basis on average no more than 0.005 worse than the level;</li>
+        <li>the $100 daily loss switch never hit.</li>
+      </ol>
+      <h2>Why this is not a result yet</h2>
+      <ul>
+        <li>Five to eight days is a quarter to a third of the planned sample.</li>
+        <li>
+          Every ledger runs on HIP-3 growth-mode fees. At standard fees the backtest
+          lost money at every resolution, so the edge depends on a fee schedule that
+          can change.
+        </li>
+        <li>
+          Paper fills assume the order is filled when the price touches it. Live
+          queue position will be worse; the next step is a week of tiny live orders
+          to measure that gap.
+        </li>
+      </ul>
+      <p>
+        How the strategy works and what the backtest showed:{' '}
+        <a href="/projects/basis-grid-shadow-ledgers">Basis-grid shadow ledgers</a>.
+        The tool that tracks them: <a href="/projects/macro-terminal">Macro terminal and ledger tracker</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .section-tight {
+    padding-top: 2rem;
+  }
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    border-top: 1px solid var(--border-strong);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1.75rem;
+  }
+  .kpis div {
+    padding: 0.9rem 1rem 0.9rem 0;
+  }
+  .kpis div + div {
+    padding-left: 1rem;
+    border-left: 1px solid var(--border);
+  }
+  .kpis dd {
+    margin: 0.3rem 0 0;
+    font-family: var(--font-mono);
+    font-size: var(--step-1);
+    color: var(--text);
+  }
+</style>

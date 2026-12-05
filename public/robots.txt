@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /og/
 
-Sitemap: https://fractalnorth.com/sitemap-index.xml
+Sitemap: https://fractal-north.vercel.app/sitemap-index.xml

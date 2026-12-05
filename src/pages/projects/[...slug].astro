@@ -1,0 +1,75 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FormattedDate from '../../components/FormattedDate.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection(
+    'projects',
+    ({ data }) => import.meta.env.DEV || !data.draft
+  );
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { title, description, stack, status, date, code, github } = entry.data;
+---
+<BaseLayout title={title} description={description} ogRoute={`projects/${entry.id}`}>
+  <article class="container project">
+    <header class="page-head">
+      <p class="eyebrow"><a href="/projects" class="crumb">Projects</a></p>
+      <h1>{title}</h1>
+      <p class="lede">{description}</p>
+      <dl class="facts">
+        <div><dt class="label">Status</dt><dd>{status}</dd></div>
+        <div><dt class="label">Started</dt><dd><FormattedDate date={date} /></dd></div>
+        <div>
+          <dt class="label">Code</dt>
+          <dd>
+            {code === 'public' && github ? <a href={github}>public</a> : 'private'}
+          </dd>
+        </div>
+        <div><dt class="label">Stack</dt><dd>{stack.join(' · ')}</dd></div>
+      </dl>
+    </header>
+    <div class="prose project-prose">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .crumb {
+    text-decoration: none;
+    color: var(--eyebrow);
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, auto));
+    gap: 1rem 2.5rem;
+    margin-top: 1.75rem;
+    justify-content: start;
+  }
+  .facts dd {
+    margin: 0.2rem 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+  .project-prose {
+    padding-top: 2rem;
+  }
+  .project-prose :global(p:has(img)) {
+    max-width: none;
+  }
+  .project-prose :global(img) {
+    border: 1px solid var(--border-strong);
+    margin-block: 0.5rem;
+    width: min(calc(100vw - 2 * var(--pad)), calc(var(--container) - 2 * var(--pad)));
+    max-width: none;
+  }
+  .project-prose :global(table) {
+    display: table;
+  }
+</style>

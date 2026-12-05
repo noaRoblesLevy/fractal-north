@@ -1,0 +1,94 @@
+{
+  "updated": "2026-12-05T17:36:06+00:00",
+  "capitalPerLedger": 1000,
+  "ledgers": [
+    {
+      "id": "sndk_xyz_vs_io",
+      "name": "SNDK: xyz vs io",
+      "pair": "Two Hyperliquid perps on SanDisk",
+      "reference": "hl",
+      "days": 5.31,
+      "roundTrips": 34,
+      "pnl": 19.6995,
+      "pnlPerDay": 3.7067,
+      "maxDrawdown": -8.1586
+    },
+    {
+      "id": "nbis_xyz_vs_io",
+      "name": "NBIS: xyz vs io",
+      "pair": "Two Hyperliquid perps on Nebius",
+      "reference": "hl",
+      "days": 5.31,
+      "roundTrips": 14,
+      "pnl": 15.5027,
+      "pnlPerDay": 2.917,
+      "maxDrawdown": -4.7665
+    },
+    {
+      "id": "hyperliquid_xyz-jpy_vs_mt5_usdjpy_sample",
+      "name": "JPY: sample grid",
+      "pair": "xyz:JPY perp vs USDJPY, the original open-source sample",
+      "reference": "oracle",
+      "days": 8.14,
+      "roundTrips": 30,
+      "pnl": 13.0145,
+      "pnlPerDay": 1.5991,
+      "maxDrawdown": -0.7252
+    },
+    {
+      "id": "nvda_xyz_vs_io",
+      "name": "NVDA: xyz vs io",
+      "pair": "Two Hyperliquid perps on NVIDIA (HIP-3 dexes xyz and io)",
+      "reference": "hl",
+      "days": 8.11,
+      "roundTrips": 20,
+      "pnl": 11.9939,
+      "pnlPerDay": 1.4786,
+      "maxDrawdown": -1.6164
+    },
+    {
+      "id": "jpy_maker",
+      "name": "JPY: maker-only entry",
+      "pair": "Same pair, entries as maker orders only",
+      "reference": "oracle",
+      "days": 8.14,
+      "roundTrips": 29,
+      "pnl": 9.194,
+      "pnlPerDay": 1.1297,
+      "maxDrawdown": -0.7252
+    },
+    {
+      "id": "dram_xyz_vs_io",
+      "name": "DRAM: xyz vs io",
+      "pair": "Two Hyperliquid perps on the DRAM ticker",
+      "reference": "hl",
+      "days": 5.31,
+      "roundTrips": 6,
+      "pnl": 5.3544,
+      "pnlPerDay": 1.0075,
+      "maxDrawdown": -4.2281
+    },
+    {
+      "id": "jpy_maker_rolling",
+      "name": "JPY: maker + rolling centre",
+      "pair": "Maker entries, grid centre follows a rolling mean",
+      "reference": "oracle",
+      "days": 8.14,
+      "roundTrips": 31,
+      "pnl": 6.889,
+      "pnlPerDay": 0.8465,
+      "maxDrawdown": -1.597
+    },
+    {
+      "id": "brent_rollguard",
+      "name": "Brent: roll guard",
+      "pair": "xyz:BRENTOIL vs a Brent CFD, with a guard around contract rolls",
+      "reference": "oracle",
+      "days": 8.11,
+      "roundTrips": 0,
+      "pnl": 0,
+      "pnlPerDay": 0,
+      "maxDrawdown": 0
+    }
+  ]
+}

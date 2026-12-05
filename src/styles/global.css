@@ -39,13 +39,6 @@ body {
   line-height: 1.65;
   color: var(--text);
   background-color: var(--bg);
-  background-image: radial-gradient(
-      1200px 600px at 78% -8%,
-      color-mix(in srgb, var(--cobalt) 16%, transparent),
-      transparent 60%
-    ),
-    linear-gradient(180deg, var(--bg-grad-2), var(--bg-grad-1) 42%);
-  background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   display: flex;
@@ -93,7 +86,7 @@ strong {
 hr {
   border: none;
   height: 1px;
-  background: var(--rule);
+  background: var(--border);
   margin: 2.5rem 0;
 }
 
@@ -103,7 +96,7 @@ hr {
 :focus-visible {
   outline: 2.5px solid var(--azure);
   outline-offset: 2px;
-  border-radius: 3px;
+  border-radius: 0;
 }
 :root[data-theme='light'] :focus-visible {
   outline-color: var(--cobalt);
@@ -131,10 +124,23 @@ hr {
    Layout primitives
    ============================================================ */
 .container {
+  --pad: clamp(1rem, 0.5rem + 2.5vw, 2rem);
   width: 100%;
   max-width: var(--container);
   margin-inline: auto;
-  padding-inline: clamp(1rem, 0.5rem + 2.5vw, 2rem);
+  padding-inline: var(--pad);
+}
+/* A bottom rule that stops where the content stops, not at the padding. */
+.ruled {
+  position: relative;
+}
+.ruled::after {
+  content: '';
+  position: absolute;
+  left: var(--pad, 0);
+  right: var(--pad, 0);
+  bottom: 0;
+  border-bottom: 1px solid var(--border-strong);
 }
 
 main {
@@ -184,8 +190,8 @@ main {
   font-size: var(--step--1);
   font-weight: 500;
   letter-spacing: 0.02em;
-  padding: 0.2rem 0.6rem;
-  border-radius: 999px;
+  padding: 0.12rem 0.5rem;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   background: color-mix(in srgb, var(--surface) 70%, transparent);
   color: var(--text-muted);
@@ -213,9 +219,8 @@ main {
 .status-dot {
   width: 0.5rem;
   height: 0.5rem;
-  border-radius: 50%;
+  border-radius: 0;
   background: var(--azure);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--azure) 20%, transparent);
 }
 
 /* ============================================================
@@ -243,7 +248,6 @@ main {
 .btn-primary {
   background: var(--accent);
   color: var(--accent-contrast);
-  box-shadow: 0 8px 24px -10px color-mix(in srgb, var(--cobalt) 70%, transparent);
 }
 .btn-primary:hover {
   background: var(--azure);
@@ -271,12 +275,9 @@ main {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: clamp(1.1rem, 0.9rem + 1vw, 1.6rem);
-  box-shadow: var(--shadow);
-  transition: transform 0.2s var(--ease), border-color 0.2s var(--ease),
-    box-shadow 0.2s var(--ease);
+  transition: border-color 0.2s var(--ease);
 }
 .card:hover {
-  transform: translateY(-3px);
   border-color: var(--border-strong);
 }
 .card-link::after {
@@ -441,7 +442,7 @@ code {
 :not(pre) > code {
   background: var(--kbd-bg);
   border: 1px solid var(--code-border);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   padding: 0.12em 0.4em;
   color: var(--text);
   white-space: nowrap;
@@ -533,6 +534,123 @@ pre.astro-code code {
 
 .divider {
   height: 1px;
-  background: var(--rule);
+  background: var(--border);
   margin-block: var(--space-section);
+}
+
+/* ============================================================
+   Index lists and data tables (square, rule-based layout)
+   ============================================================ */
+.page-head {
+  position: relative;
+  padding-top: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
+  padding-bottom: 1.5rem;
+}
+.page-head::after {
+  content: '';
+  position: absolute;
+  left: var(--pad, 0);
+  right: var(--pad, 0);
+  bottom: 0;
+  border-bottom: 1px solid var(--border-strong);
+}
+.page-head h1 {
+  font-size: var(--step-3);
+  margin-top: 0.4rem;
+}
+.page-head .lede {
+  margin-top: 1rem;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.rule-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border-strong);
+  margin-bottom: 0;
+}
+.rule-head h2 {
+  font-size: var(--step-2);
+}
+.rule-head a {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.index {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.index > li {
+  border-bottom: 1px solid var(--border);
+}
+
+.data {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--step--1);
+  font-variant-numeric: tabular-nums;
+}
+.data th,
+.data td {
+  text-align: left;
+  padding: 0.6rem 0.75rem 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.data thead th {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  border-bottom-color: var(--border-strong);
+}
+.data .num {
+  text-align: right;
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+.data .pos {
+  color: #4fbf8a;
+}
+.data .neg {
+  color: #e0736a;
+}
+:root[data-theme='light'] .data .pos {
+  color: #13804f;
+}
+:root[data-theme='light'] .data .neg {
+  color: #b23b31;
+}
+.table-scroll {
+  overflow-x: auto;
+}
+
+.shot {
+  border: 1px solid var(--border-strong);
+  display: block;
+  width: 100%;
+}
+/* A page head nested inside a container has no padding of its own. */
+.page-head:not(.container)::after {
+  left: 0;
+  right: 0;
 }

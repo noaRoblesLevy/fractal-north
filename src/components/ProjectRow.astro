@@ -1,0 +1,94 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  entry: CollectionEntry<'projects'>;
+}
+const { entry } = Astro.props;
+const { title, description, stack, status, github, code } = entry.data;
+---
+<li class="row">
+  <div class="row-main">
+    <h3 class="row-title"><a href={`/projects/${entry.id}`}>{title}</a></h3>
+    <p class="row-desc">{description}</p>
+    <p class="row-stack">{stack.join(' · ')}</p>
+  </div>
+  <div class="row-meta">
+    <span class={`status status-${status.replace(' ', '-')}`}>{status}</span>
+    {code === 'public' && github ? (
+      <a href={github} target="_blank" rel="noopener">Code</a>
+    ) : (
+      <span>code private</span>
+    )}
+  </div>
+</li>
+
+<style>
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 9rem;
+    gap: 0.5rem 1.5rem;
+    padding-block: 1.4rem;
+  }
+  .row-title {
+    font-size: var(--step-1);
+    line-height: 1.2;
+  }
+  .row-title a {
+    color: var(--text);
+    text-decoration: none;
+  }
+  .row-title a:hover {
+    color: var(--link-hover);
+  }
+  .row-desc {
+    margin-top: 0.45rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+    max-width: 68ch;
+  }
+  .row-stack {
+    margin-top: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-faint);
+  }
+  .row-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-faint);
+    padding-top: 0.35rem;
+  }
+  .row-meta a {
+    text-decoration: none;
+  }
+  .status {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.7rem;
+    padding: 0.1rem 0.45rem;
+    border: 1px solid var(--border-strong);
+    color: var(--text-muted);
+  }
+  .status-active,
+  .status-in-progress {
+    border-color: var(--azure);
+    color: var(--azure);
+  }
+  @media (max-width: 720px) {
+    .row {
+      grid-template-columns: 1fr;
+    }
+    .row-meta {
+      flex-direction: row;
+      align-items: center;
+      gap: 1rem;
+      order: -1;
+      padding-top: 0;
+    }
+  }
+</style>

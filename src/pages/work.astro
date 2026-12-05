@@ -1,0 +1,121 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { BUSINESS } from '../lib/site';
+
+const services = [
+  {
+    title: 'Software development',
+    body: 'Web applications and internal tools built to replace spreadsheets, chat groups and manual steps. From the data model to deployment, and maintained afterwards.',
+    examples: 'Next.js, TypeScript, Python, PostgreSQL, Vercel',
+  },
+  {
+    title: 'Automation and AI',
+    body: 'Automating repetitive work and putting language models to use where they are reliable: extraction, classification, drafting and checks, with a human where it matters.',
+    examples: 'Python, LLM APIs, workflow automation',
+  },
+  {
+    title: 'Data and quantitative analysis',
+    body: 'Backtests, forward tests and analyses with the method shown on this site: rules fixed in advance, costs included, and an honest verdict at the end.',
+    examples: 'Python, pandas, statistics',
+  },
+];
+---
+<BaseLayout
+  title="Work with Fractal North"
+  description="Software development, automation and quantitative analysis for small companies."
+  ogRoute="work"
+>
+  <header class="page-head container">
+    <p class="eyebrow">Services</p>
+    <h1>Work with Fractal North</h1>
+    <p class="lede">
+      Besides the research, Fractal North builds software and analyses for small
+      companies. Same standard as the papers: measure first, say plainly what works
+      and what does not.
+    </p>
+  </header>
+
+  <section class="container">
+    <ol class="index services">
+      {services.map((s, i) => (
+        <li class="service">
+          <span class="service-n">{String(i + 1).padStart(2, '0')}</span>
+          <div>
+            <h2 class="service-title">{s.title}</h2>
+            <p class="service-body">{s.body}</p>
+            <p class="service-ex">{s.examples}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="container contact">
+    <div class="rule-head"><h2>Contact and company details</h2></div>
+    <dl class="details">
+      {BUSINESS.email && (
+        <div><dt class="label">Email</dt><dd><a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a></dd></div>
+      )}
+      <div><dt class="label">Company</dt><dd>{BUSINESS.name}, {BUSINESS.form} of {BUSINESS.owner}</dd></div>
+      <div><dt class="label">Enterprise number</dt><dd>{BUSINESS.enterpriseNumber}</dd></div>
+      <div><dt class="label">VAT</dt><dd>{BUSINESS.vatNote}</dd></div>
+      <div><dt class="label">Based in</dt><dd>{BUSINESS.address ?? BUSINESS.city}</dd></div>
+    </dl>
+  </section>
+</BaseLayout>
+
+<style>
+  .service {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    gap: 1.5rem;
+    padding-block: 1.6rem;
+  }
+  .service-n {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-faint);
+    padding-top: 0.5rem;
+  }
+  .service-title {
+    font-size: var(--step-2);
+  }
+  .service-body {
+    margin-top: 0.5rem;
+    color: var(--text-muted);
+    max-width: 62ch;
+  }
+  .service-ex {
+    margin-top: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-faint);
+  }
+  .contact {
+    padding-top: clamp(2.5rem, 1.5rem + 4vw, 4rem);
+  }
+  .details {
+    display: grid;
+    gap: 0;
+  }
+  .details div {
+    display: grid;
+    grid-template-columns: 12rem 1fr;
+    gap: 1rem;
+    padding-block: 0.7rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .details dd {
+    margin: 0;
+  }
+  @media (max-width: 640px) {
+    .service {
+      grid-template-columns: 1fr;
+      gap: 0.4rem;
+    }
+    .details div {
+      grid-template-columns: 1fr;
+      gap: 0.2rem;
+    }
+  }
+</style>
