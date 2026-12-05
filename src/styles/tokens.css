@@ -28,8 +28,8 @@
   /* --- Spacing / layout --- */
   --measure: 70ch;
   --container: 72rem;
-  --radius: 14px;
-  --radius-sm: 9px;
+  --radius: 2px;
+  --radius-sm: 2px;
   --gap: clamp(1rem, 0.8rem + 1vw, 1.75rem);
   --space-section: clamp(3rem, 2rem + 5vw, 6rem);
 
@@ -70,7 +70,7 @@
   --selection: rgba(76, 134, 255, 0.32);
   --star-dot: var(--night);
 
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 20px 48px -20px rgba(0, 0, 0, 0.6);
+  --shadow: none;
 }
 
 /* ---------------- LIGHT THEME ---------------- */
@@ -103,7 +103,7 @@
   --selection: rgba(31, 79, 224, 0.18);
   --star-dot: var(--night);
 
-  --shadow: 0 1px 2px rgba(10, 21, 48, 0.06), 0 16px 40px -18px rgba(22, 48, 143, 0.22);
+  --shadow: none;
 }
 
 /* Respect OS preference only when the user has not chosen explicitly.

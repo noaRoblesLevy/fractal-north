@@ -1,0 +1,99 @@
+---
+import { existsSync } from 'node:fs';
+import type { CollectionEntry } from 'astro:content';
+import FormattedDate from './FormattedDate.astro';
+import { readingTime } from '../lib/content';
+
+interface Props {
+  entry: CollectionEntry<'research'>;
+  number: number;
+}
+const { entry, number } = Astro.props;
+const { title, date, abstract, draft } = entry.data;
+const pdf = `/papers/${entry.id}.pdf`;
+const hasPdf = existsSync(`public${pdf}`);
+const code = `FN-${String(number).padStart(2, '0')}`;
+---
+<li class="row">
+  <span class="row-code">{code}</span>
+  <div class="row-main">
+    <h3 class="row-title">
+      <a href={`/research/${entry.id}`}>{title}</a>
+      {draft && <span class="row-draft">draft</span>}
+    </h3>
+    <p class="row-abstract">{abstract}</p>
+  </div>
+  <div class="row-meta">
+    <FormattedDate date={date} />
+    <span>{readingTime(entry.body)}</span>
+    {hasPdf && <a href={pdf}>PDF</a>}
+  </div>
+</li>
+
+<style>
+  .row {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr 9rem;
+    gap: 0.5rem 1.5rem;
+    padding-block: 1.4rem;
+  }
+  .row-code {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-faint);
+    padding-top: 0.35rem;
+  }
+  .row-title {
+    font-size: var(--step-1);
+    line-height: 1.2;
+  }
+  .row-title a {
+    color: var(--text);
+    text-decoration: none;
+  }
+  .row-title a:hover {
+    color: var(--link-hover);
+  }
+  .row-draft {
+    margin-left: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    color: var(--azure);
+  }
+  .row-abstract {
+    margin-top: 0.45rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+    max-width: 68ch;
+  }
+  .row-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.15rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-faint);
+    padding-top: 0.35rem;
+    text-align: right;
+  }
+  .row-meta a {
+    text-decoration: none;
+  }
+  @media (max-width: 720px) {
+    .row {
+      grid-template-columns: 1fr;
+    }
+    .row-meta {
+      flex-direction: row;
+      align-items: baseline;
+      gap: 1rem;
+      padding-top: 0;
+      order: -1;
+    }
+    .row-code {
+      display: none;
+    }
+  }
+</style>
